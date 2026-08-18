@@ -10,33 +10,79 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HairColourRouteImport } from './routes/hair-colour'
+import { Route as HairExtensionsRouteImport } from './routes/hair-extensions'
+import { Route as MakeupRouteImport } from './routes/makeup'
+import { Route as ServicesRouteImport } from './routes/services'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HairColourRoute = HairColourRouteImport.update({
+  id: '/hair-colour',
+  path: '/hair-colour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HairExtensionsRoute = HairExtensionsRouteImport.update({
+  id: '/hair-extensions',
+  path: '/hair-extensions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MakeupRoute = MakeupRouteImport.update({
+  id: '/makeup',
+  path: '/makeup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hair-colour': typeof HairColourRoute
+  '/hair-extensions': typeof HairExtensionsRoute
+  '/makeup': typeof MakeupRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hair-colour': typeof HairColourRoute
+  '/hair-extensions': typeof HairExtensionsRoute
+  '/makeup': typeof MakeupRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hair-colour': typeof HairColourRoute
+  '/hair-extensions': typeof HairExtensionsRoute
+  '/makeup': typeof MakeupRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/hair-colour' | '/hair-extensions' | '/makeup' | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/hair-colour' | '/hair-extensions' | '/makeup' | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/hair-colour'
+    | '/hair-extensions'
+    | '/makeup'
+    | '/services'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HairColourRoute: typeof HairColourRoute
+  HairExtensionsRoute: typeof HairExtensionsRoute
+  MakeupRoute: typeof MakeupRoute
+  ServicesRoute: typeof ServicesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +94,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hair-colour': {
+      id: '/hair-colour'
+      path: '/hair-colour'
+      fullPath: '/hair-colour'
+      preLoaderRoute: typeof HairColourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hair-extensions': {
+      id: '/hair-extensions'
+      path: '/hair-extensions'
+      fullPath: '/hair-extensions'
+      preLoaderRoute: typeof HairExtensionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/makeup': {
+      id: '/makeup'
+      path: '/makeup'
+      fullPath: '/makeup'
+      preLoaderRoute: typeof MakeupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HairColourRoute: HairColourRoute,
+  HairExtensionsRoute: HairExtensionsRoute,
+  MakeupRoute: MakeupRoute,
+  ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
