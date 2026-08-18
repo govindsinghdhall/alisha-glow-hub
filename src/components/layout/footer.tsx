@@ -84,7 +84,18 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground">
-        © 2026 Alisha Empire Salon. All rights reserved.
+        <p>© 2026 Alisha Empire Salon. All rights reserved.</p>
+        <p className="mt-2">
+          Website designed & developed by{" "}
+          <a
+            href="https://brosavo.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground transition-colors hover:text-primary"
+          >
+            BROSAVO
+          </a>
+        </p>
       </div>
     </footer>
   );

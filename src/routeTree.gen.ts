@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookAppointmentRouteImport } from './routes/book-appointment'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HairColourRouteImport } from './routes/hair-colour'
 import { Route as HairExtensionsRouteImport } from './routes/hair-extensions'
 import { Route as MakeupRouteImport } from './routes/makeup'
@@ -18,6 +20,16 @@ import { Route as ServicesRouteImport } from './routes/services'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAppointmentRoute = BookAppointmentRouteImport.update({
+  id: '/book-appointment',
+  path: '/book-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HairColourRoute = HairColourRouteImport.update({
@@ -43,6 +55,8 @@ const ServicesRoute = ServicesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact': typeof ContactRoute
   '/hair-colour': typeof HairColourRoute
   '/hair-extensions': typeof HairExtensionsRoute
   '/makeup': typeof MakeupRoute
@@ -50,6 +64,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact': typeof ContactRoute
   '/hair-colour': typeof HairColourRoute
   '/hair-extensions': typeof HairExtensionsRoute
   '/makeup': typeof MakeupRoute
@@ -58,6 +74,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact': typeof ContactRoute
   '/hair-colour': typeof HairColourRoute
   '/hair-extensions': typeof HairExtensionsRoute
   '/makeup': typeof MakeupRoute
@@ -65,12 +83,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hair-colour' | '/hair-extensions' | '/makeup' | '/services'
+  fullPaths:
+    | '/'
+    | '/book-appointment'
+    | '/contact'
+    | '/hair-colour'
+    | '/hair-extensions'
+    | '/makeup'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hair-colour' | '/hair-extensions' | '/makeup' | '/services'
+  to:
+    | '/'
+    | '/book-appointment'
+    | '/contact'
+    | '/hair-colour'
+    | '/hair-extensions'
+    | '/makeup'
+    | '/services'
   id:
     | '__root__'
     | '/'
+    | '/book-appointment'
+    | '/contact'
     | '/hair-colour'
     | '/hair-extensions'
     | '/makeup'
@@ -79,6 +113,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookAppointmentRoute: typeof BookAppointmentRoute
+  ContactRoute: typeof ContactRoute
   HairColourRoute: typeof HairColourRoute
   HairExtensionsRoute: typeof HairExtensionsRoute
   MakeupRoute: typeof MakeupRoute
@@ -92,6 +128,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-appointment': {
+      id: '/book-appointment'
+      path: '/book-appointment'
+      fullPath: '/book-appointment'
+      preLoaderRoute: typeof BookAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hair-colour': {
@@ -127,6 +177,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookAppointmentRoute: BookAppointmentRoute,
+  ContactRoute: ContactRoute,
   HairColourRoute: HairColourRoute,
   HairExtensionsRoute: HairExtensionsRoute,
   MakeupRoute: MakeupRoute,
