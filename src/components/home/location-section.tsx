@@ -2,7 +2,6 @@ import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import { business } from "@/lib/business";
 import { GoldAnchor } from "@/components/ui/gold-button";
 import { Reveal } from "@/components/ui/reveal";
-import salonImage from "/images/salon.jpg?url";
 
 export function LocationSection() {
   return (
@@ -56,7 +55,7 @@ export function LocationSection() {
 
         <Reveal delay={0.1}>
           <img
-            src={salonImage}
+            src="/images/salon.jpg"
             alt="Interior of Alisha Empire Salon with dark finishes and warm gold lighting"
             loading="lazy"
             width={1600}

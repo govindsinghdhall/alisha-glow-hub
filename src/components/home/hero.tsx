@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Clock } from "lucide-react";
 import { business } from "@/lib/business";
 import { GoldLink } from "@/components/ui/gold-button";
-import heroImage from "/images/hero.jpg?url";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -10,7 +9,7 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[92vh] items-center overflow-hidden">
       <img
-        src={heroImage}
+        src="/images/hero.jpg"
         alt="Model with glossy, professionally styled hair at Alisha Empire Salon"
         width={1600}
         height={1200}

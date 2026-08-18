@@ -2,14 +2,11 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GoldLink } from "@/components/ui/gold-button";
-import colourImage from "/images/colour.jpg?url";
-import makeupImage from "/images/makeup.jpg?url";
-import extensionsImage from "/images/extensions.jpg?url";
 
 const featured = [
   {
     title: "Hair Colour",
-    image: colourImage,
+    image: "/images/colour.jpg",
     alt: "Hair with warm, dimensional colour styled in soft waves",
     body: "From subtle colour refreshes to statement-making transformations, discover a colour look designed around your style.",
     cta: "Explore Hair Colour",
@@ -17,7 +14,7 @@ const featured = [
   },
   {
     title: "Makeup",
-    image: makeupImage,
+    image: "/images/makeup.jpg",
     alt: "Bridal makeup look with detailed eye artistry",
     body: "From celebrations to bridal occasions, create a polished look designed for your moment.",
     cta: "Explore Makeup",
@@ -25,7 +22,7 @@ const featured = [
   },
   {
     title: "Hair Extensions",
-    image: extensionsImage,
+    image: "/images/extensions.jpg",
     alt: "Long, voluminous hair with extensions",
     body: "Add instant length, volume and versatility with premium hair extension options.",
     cta: "Explore Hair Extensions",
